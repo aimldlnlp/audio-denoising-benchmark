@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-denoising-benchmark"
+version = "0.1.0"
+description = "Comparative Audio Denoising Benchmark Under Realistic Recording Conditions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenAI Codex" }
+]
+dependencies = [
+  "imageio>=2.34.0",
+  "imageio-ffmpeg>=0.5.1",
+  "matplotlib>=3.8.0",
+  "numpy>=1.26.0",
+  "PyYAML>=6.0.1",
+  "scipy>=1.11.0",
+  "tqdm>=4.66.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0"
+]
+
+[project.scripts]
+audio-denoising-benchmark = "audio_denoising_benchmark.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-p no:launch_testing -p no:launch_testing_ros"

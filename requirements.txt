@@ -1,0 +1,8 @@
+imageio>=2.34.0
+imageio-ffmpeg>=0.5.1
+matplotlib>=3.8.0
+numpy>=1.26.0
+PyYAML>=6.0.1
+pytest>=8.0.0
+scipy>=1.11.0
+tqdm>=4.66.0

@@ -1,0 +1,105 @@
+run:
+  name: full_benchmark
+  output_root: outputs/full_benchmark
+  seed: 84
+  cache: true
+  save_wav: true
+  log_level: INFO
+
+dataset:
+  sample_rate: 16000
+  reference_clips_per_archetype: 3
+  duration_seconds: [4.5, 6.5]
+  archetypes:
+    - spoken_brief
+    - field_report
+    - acoustic_scene
+  scenarios:
+    - name: broadband_room
+      tags: [broadband, background, room]
+      severity_snr_db:
+        light: 24.0
+        medium: 16.0
+        heavy: 8.0
+    - name: electrical_hum
+      tags: [hum, tonal, electrical]
+      severity_snr_db:
+        light: 28.0
+        medium: 20.0
+        heavy: 12.0
+    - name: impulsive_clicks
+      tags: [clicks, impulsive, transient]
+      severity_snr_db:
+        light: 26.0
+        medium: 18.0
+        heavy: 10.0
+    - name: burst_interference
+      tags: [burst, nonstationary, interference]
+      severity_snr_db:
+        light: 22.0
+        medium: 14.0
+        heavy: 6.0
+    - name: mixed_field
+      tags: [mixed, field, combined]
+      severity_snr_db:
+        light: 20.0
+        medium: 12.0
+        heavy: 4.0
+
+methods:
+  active:
+    - passthrough
+    - moving_average
+    - notch_hum
+    - wiener
+    - spectral_subtraction
+    - spectral_gate
+  moving_average:
+    window_ms: 3.0
+  notch_hum:
+    hum_frequencies_hz: [50.0, 60.0]
+    harmonics: 4
+    quality_factor: 32.0
+  stft:
+    frame_length: 1024
+    hop_length: 256
+    window: hann
+  wiener:
+    noise_percentile: 0.18
+    smoothing: 0.96
+  spectral_subtraction:
+    noise_percentile: 0.18
+    subtraction_factor: 0.90
+    floor_gain: 0.12
+  spectral_gate:
+    noise_percentile: 0.18
+    threshold_std: 1.00
+    floor_gain: 0.12
+
+evaluation:
+  frame_duration_ms: 64.0
+  ranking:
+    snr_improvement_weight: 0.35
+    rmse_weight: 0.15
+    lsd_weight: 0.25
+    energy_weight: 0.15
+    centroid_weight: 0.10
+    lsd_reference: 2.5
+    energy_reference_db: 6.0
+    centroid_reference_hz: 1200.0
+
+export:
+  representative_cases_per_scenario: 1
+  failure_case_method_exclude: [passthrough]
+  png_dpi: 200
+  gif_fps: 10
+  video_fps: 14
+  panel_seconds: 3.5
+  scenario_panel_seconds:
+    impulsive_clicks: 5.0
+    burst_interference: 5.0
+    mixed_field: 5.0
+  scroll_window_seconds: 1.4
+  focus_smoothing_ms: 80.0
+  focus_lead_ratio: 0.38
+  max_visual_cases: 8

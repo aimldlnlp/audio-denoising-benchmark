@@ -1,0 +1,87 @@
+run:
+  name: fast_dev
+  output_root: outputs/fast_dev
+  seed: 7
+  cache: true
+  save_wav: true
+  log_level: INFO
+
+dataset:
+  sample_rate: 16000
+  reference_clips_per_archetype: 1
+  duration_seconds: [2.8, 3.6]
+  archetypes:
+    - spoken_brief
+    - field_report
+  scenarios:
+    - name: broadband_room
+      tags: [broadband, background, room]
+      severity_snr_db:
+        light: 22.0
+        medium: 14.0
+    - name: electrical_hum
+      tags: [hum, tonal, electrical]
+      severity_snr_db:
+        light: 24.0
+        medium: 16.0
+    - name: mixed_field
+      tags: [mixed, field, combined]
+      severity_snr_db:
+        light: 18.0
+        medium: 10.0
+
+methods:
+  active:
+    - passthrough
+    - moving_average
+    - notch_hum
+    - wiener
+    - spectral_subtraction
+    - spectral_gate
+  moving_average:
+    window_ms: 3.0
+  notch_hum:
+    hum_frequencies_hz: [50.0, 60.0]
+    harmonics: 4
+    quality_factor: 30.0
+  stft:
+    frame_length: 1024
+    hop_length: 256
+    window: hann
+  wiener:
+    noise_percentile: 0.18
+    smoothing: 0.96
+  spectral_subtraction:
+    noise_percentile: 0.18
+    subtraction_factor: 0.90
+    floor_gain: 0.12
+  spectral_gate:
+    noise_percentile: 0.18
+    threshold_std: 1.00
+    floor_gain: 0.12
+
+evaluation:
+  frame_duration_ms: 64.0
+  ranking:
+    snr_improvement_weight: 0.35
+    rmse_weight: 0.15
+    lsd_weight: 0.25
+    energy_weight: 0.15
+    centroid_weight: 0.10
+    lsd_reference: 2.5
+    energy_reference_db: 6.0
+    centroid_reference_hz: 1200.0
+
+export:
+  representative_cases_per_scenario: 1
+  failure_case_method_exclude: [passthrough]
+  png_dpi: 160
+  gif_fps: 7
+  video_fps: 10
+  panel_seconds: 2.5
+  scenario_panel_seconds:
+    mixed_field: 3.0
+  scroll_window_seconds: 1.1
+  focus_smoothing_ms: 70.0
+  focus_lead_ratio: 0.38
+  max_visual_cases: 3

@@ -1,0 +1,12 @@
+.pytest_cache/
+__pycache__/
+*.egg-info/
+*.pyc
+.coverage
+.venv/
+venv/
+dist/
+build/
+
+outputs/*
+!outputs/.gitkeep
