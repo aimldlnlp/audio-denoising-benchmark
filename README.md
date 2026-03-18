@@ -381,25 +381,3 @@ audio-denoising-benchmark/
   requirements.txt
   Makefile
 ```
-
-## Extensibility
-
-The repository is structured to support future growth without breaking the current benchmark contract.
-
-- Add a new method by implementing the shared denoiser interface and registering it.
-- Extend degradation conditions through YAML config and scenario builders.
-- Add new metrics without rewriting the export pipeline.
-- Replace or augment the classical method set with lightweight neural denoisers later.
-- Reuse the existing reporting and visualization stack for ML model comparisons.
-
-## Future Improvements
-
-- stronger non-stationary denoising baselines
-- lightweight neural denoiser integration with CPU and GPU support
-- perceptual metrics when environment constraints allow them
-- multi-channel and spatial recording conditions
-- richer packaging for listening studies and reviewer-facing demos
-
-## CV / LinkedIn Summary
-
-Built a reproducible audio denoising benchmark that generates controlled degraded recordings, runs multiple restoration methods, ranks them with reference-based metrics, and exports professional static and animated media for portfolio presentation.
